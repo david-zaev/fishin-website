@@ -19,8 +19,9 @@
   <script>document.documentElement.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="home.css?v=1">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MobileApplication","name":"FishIn","alternateName":"FishIn: Fishing Log & Spots","operatingSystem":"Android","applicationCategory":"SportsApplication","description":"Fishing spots on an offline map, hour-by-hour bite forecasts, a catch log, a tackle box and Fish Coach, an AI fishing guide powered by Google Gemini.","url":"https://fishinapp.site/","installUrl":"https://play.google.com/store/apps/details?id=com.daev.fishin","sameAs":["https://play.google.com/store/apps/details?id=com.daev.fishin"],"image":"https://fishinapp.site/assets/fishin-icon-rounded-1024.png","screenshot":["https://fishinapp.site/assets/screen-map.webp","https://fishinapp.site/assets/screen-coach.webp","https://fishinapp.site/assets/screen-log.webp","https://fishinapp.site/assets/screen-community.webp"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free: map, spots, 2-day forecast, catch log, tackle box and friends. FishIn Pro is an optional in-app subscription."}}
   </script>
@@ -76,9 +77,8 @@
       FishIn
     </a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#map">Map</a>
-      <a href="#forecast">Forecast</a>
       <a href="#coach">Fish Coach</a>
+      <a href="#features">Features</a>
       <a href="#tackle">Tackle</a>
       <a href="/knots/">Knots</a>
       <a href="#pricing">Pricing</a>
@@ -89,14 +89,13 @@
         <svg class="i-moon"><use href="#i-moon"/></svg>
         <svg class="i-sun"><use href="#i-sun"/></svg>
       </button>
-      <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.daev.fishin" target="_blank" rel="noopener">Get the app <svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.daev.fishin" target="_blank" rel="noopener">Get the app</a>
       <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#map">Map</a>
-    <a href="#forecast">Forecast</a>
     <a href="#coach">Fish Coach</a>
+    <a href="#features">Features</a>
     <a href="#tackle">Tackle</a>
     <a href="/knots/">Knots</a>
     <a href="#pricing">Pricing</a>
@@ -110,638 +109,209 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap">
-      <h1 class="h-xl reveal d1">Stop guessing.<br>Start <mark>catching.</mark></h1>
-      <p class="lead reveal d2">The best spots near you, the exact hour fish start feeding, and a guide that knows your tackle box. All in one app that works even without signal.</p>
-      <div class="hero-ctas reveal d3">
+      <h1 class="t-hero">Stop guessing.<br>Start catching.</h1>
+      <p class="sub">The best spots near you, the hour fish start feeding,<br class="wide"> and a guide that knows your tackle box.</p>
+      <div class="hero-ctas">
         <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.daev.fishin" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg> Get it on Google Play</a>
-        <a class="btn btn-line" href="#how">See how it works <svg class="arrow"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-soft" href="#features">See the app <svg class="arrow"><use href="#i-arrow"/></svg></a>
       </div>
-      <ul class="checks reveal d3">
-        <li><svg><use href="#i-check"/></svg> Works without signal</li>
-        <li><svg><use href="#i-check"/></svg> Hour-by-hour bite times</li>
-        <li><svg><use href="#i-check"/></svg> No ads, no account needed</li>
-      </ul>
-      <div class="hero-extra reveal d3">
-        <div class="qr-hint">
-          <span class="qr-tile" aria-hidden="true"><svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#000" d="M0 0.5h7m3 0h1m2 0h1m4 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h5m3 0h3m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m5 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h5m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h10m2 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h1m2 0h2m5 0h2m1 0h1m-25 1h1m1 0h5m3 0h1m1 0h3m2 0h1m4 0h3m1 0h5m-30 1h3m3 0h1m2 0h3m3 0h1m1 0h3m2 0h2m1 0h2m1 0h4m-32 1h4m1 0h1m3 0h1m4 0h1m1 0h1m3 0h2m5 0h1m1 0h2m-32 1h1m1 0h1m1 0h2m1 0h2m3 0h1m5 0h5m1 0h2m2 0h3m-30 1h4m1 0h2m2 0h3m2 0h1m1 0h3m2 0h4m1 0h3m-30 1h4m3 0h1m8 0h5m2 0h1m2 0h1m3 0h3m-32 1h2m1 0h1m1 0h4m5 0h1m6 0h1m2 0h3m1 0h1m1 0h1m-32 1h1m2 0h3m1 0h3m1 0h1m2 0h2m4 0h4m1 0h2m3 0h1m-30 1h2m1 0h3m2 0h1m1 0h3m2 0h3m3 0h2m1 0h1m1 0h2m3 0h1m-33 1h3m4 0h2m2 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h4m-33 1h1m3 0h1m1 0h2m1 0h3m1 0h1m1 0h3m2 0h1m5 0h3m1 0h2m-32 1h3m2 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h4m-30 1h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m4 0h1m2 0h1m2 0h2m-30 1h2m1 0h2m2 0h1m1 0h1m1 0h2m3 0h5m2 0h2m1 0h1m2 0h1m2 0h1m-33 1h1m2 0h1m1 0h4m2 0h1m3 0h3m4 0h1m6 0h1m1 0h1m-32 1h1m3 0h1m6 0h3m5 0h6m4 0h3m-32 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2m-25 1h1m1 0h1m1 0h1m3 0h1m2 0h2m3 0h1m3 0h1m1 0h3m-33 1h7m6 0h3m1 0h1m4 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m4 0h4m1 0h1m1 0h5m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h2m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h4m1 0h1m1 0h2m2 0h2m2 0h1m-31 1h1m5 0h1m3 0h1m1 0h1m2 0h1m4 0h4m1 0h2m1 0h3m-31 1h7m1 0h3m3 0h1m1 0h2m1 0h1m2 0h3m2 0h1m3 0h1"/></svg></span>
-          <span><b>On a computer?</b>Scan to install on your Android phone.</span>
-        </div>
-        <span>Using an iPhone? <a href="mailto:contact@fishinapp.site?subject=Tell%20me%20when%20FishIn%20is%20on%20iPhone">Get told when FishIn comes to iOS</a></span>
-      </div>
+      <p class="tiny">Free on Android. No account needed.</p>
     </div>
 
-    <div class="stage reveal d2" aria-hidden="true">
-      <!-- Log -->
-      <div class="phone side far">
-        <div class="screen">
-          <div class="statusbar"><span>6:12</span><span class="dots"><i></i><i></i></span></div>
-          <div class="app-top"><div class="app-title">Logbook</div><div class="app-sub">27 catches</div></div>
-          <div class="log-body">
-            <div class="seg"><span class="on">Catches</span><span>Tackle</span></div>
-            <div class="pb">
-              <div><b>27</b><span>Catches</span></div>
-              <div><b>5</b><span>Species</span></div>
-              <div><b>81%</b><span>Released</span></div>
-            </div>
-            <div class="catch"><i class="thumb"></i><div><b>Pike</b><span>Reed bay · 05:40</span></div><span class="len">84</span></div>
-            <div class="catch"><i class="thumb"></i><div><b>Perch</b><span>Old pier · Yesterday</span></div><span class="len">41</span></div>
-            <div class="catch"><i class="thumb"></i><div><b>Trout</b><span>River bend · Sat</span></div><span class="len">35</span></div>
+    <!-- Drag through a day at one spot -->
+    <div class="frame-wrap">
+      <div class="bite" id="day">
+        <div class="lake" id="dayLake" aria-hidden="true">
+          <picture><source media="(max-width: 480px)" srcset="assets/day/06-s.webp"><img src="assets/day/06.webp" alt="" width="1680" height="1120" fetchpriority="high"></picture>
+        </div>
+        <div class="day-place"><b>Old pier</b><output id="dayTime" for="dayRange">06:00</output></div>
+        <div class="day-panel">
+          <div class="day-read">
+            <div class="day-num"><b id="dayScore">82</b><span>Fish Score</span></div>
+            <p id="dayWhy">Sunrise and moonset line up. Strong feeding spell.</p>
           </div>
-          <div class="tabbar">
-            <div class="tab"><span class="ico"><svg><use href="#i-map"/></svg></span>Map</div>
-            <div class="tab"><span class="ico"><svg><use href="#i-chat"/></svg></span>Coach</div>
-            <span class="tab-add"><svg><use href="#i-plus"/></svg></span>
-            <div class="tab"><span class="ico"><svg><use href="#i-people"/></svg></span>Community</div>
-            <div class="tab on"><span class="ico"><svg><use href="#i-book"/></svg></span>Log</div>
+          <div class="day-chart">
+            <div class="day-bars" id="dayBars" aria-hidden="true"></div>
+            <input type="range" id="dayRange" min="0" max="23" value="6" step="1" aria-label="Hour of the day" aria-valuetext="06:00, Fish Score 82">
+            <div class="day-axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
           </div>
         </div>
       </div>
-
-      <!-- Forecast -->
-      <div class="phone side">
-        <div class="screen">
-          <div class="statusbar"><span>6:12</span><span class="dots"><i></i><i></i></span></div>
-          <div class="app-top"><div class="app-title">Old pier</div><div class="app-sub">Bite forecast</div></div>
-          <div class="fc-body">
-            <div class="days">
-              <div class="day on">Today<b>18</b></div>
-              <div class="day">Sun<b>19</b></div>
-              <div class="day lock">Mon<b>20</b></div>
-              <div class="day lock">Tue<b>21</b></div>
-            </div>
-            <div class="big-score">
-              <div class="num">82<small>/100</small></div>
-              <div class="lbl">Best window 05:30 – 07:30</div>
-              <div class="bars">
-                <i style="height:22%"></i><i style="height:30%"></i><i style="height:28%"></i><i class="mid" style="height:52%"></i><i class="hi" style="height:88%"></i><i class="hi" style="height:100%"></i><i class="hi" style="height:80%"></i><i class="mid" style="height:50%"></i><i style="height:34%"></i><i style="height:30%"></i><i style="height:40%"></i><i class="mid" style="height:58%"></i><i class="mid" style="height:62%"></i><i style="height:38%"></i><i style="height:26%"></i><i style="height:32%"></i><i class="mid" style="height:56%"></i><i class="hi" style="height:76%"></i><i class="mid" style="height:54%"></i><i style="height:30%"></i>
-              </div>
-              <div class="bar-axis"><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span></div>
-            </div>
-            <div class="fc-list">
-              <div class="fc-item"><span class="ic"><svg><use href="#i-sun"/></svg></span><div><b>Sunrise 05:48</b><span>The hour either side is prime time</span></div></div>
-              <div class="fc-item"><span class="ic"><svg><use href="#i-moon"/></svg></span><div><b>Moon overhead 06:20</b><span>Strong feeding spell</span></div></div>
-            </div>
-          </div>
-          <div class="tabbar">
-            <div class="tab on"><span class="ico"><svg><use href="#i-map"/></svg></span>Map</div>
-            <div class="tab"><span class="ico"><svg><use href="#i-chat"/></svg></span>Coach</div>
-            <span class="tab-add"><svg><use href="#i-plus"/></svg></span>
-            <div class="tab"><span class="ico"><svg><use href="#i-people"/></svg></span>Community</div>
-            <div class="tab"><span class="ico"><svg><use href="#i-book"/></svg></span>Log</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Map -->
-      <div class="phone">
-        <div class="screen">
-          <div class="statusbar"><span>6:12</span><span class="dots"><i></i><i></i></span></div>
-          <div class="map">
-            <svg class="terrain" viewBox="0 0 272 520" preserveAspectRatio="xMidYMid slice">
-              <rect class="t-land" width="272" height="520"/>
-              <path class="t-water" d="M-10 300 C 40 270, 70 330, 120 300 S 200 240, 290 270 L 290 420 C 220 400, 180 450, 120 430 S 30 400, -10 430 Z"/>
-              <path class="t-water" d="M150 -10 C 140 60, 190 100, 170 170 S 120 250, 150 290 L 175 290 C 150 250, 200 180, 195 165 S 165 60, 175 -10 Z"/>
-              <ellipse class="t-water" cx="60" cy="150" rx="38" ry="24"/>
-              <path class="t-road" d="M-10 220 C 60 210, 110 240, 290 210"/>
-              <path class="t-road" d="M90 -10 C 95 100, 70 160, 80 520"/>
-              <path class="t-road" d="M220 520 C 210 470, 240 450, 290 455"/>
-              <path class="t-edge" d="M-10 220 C 60 210, 110 240, 290 210"/>
-              <path class="t-edge" d="M90 -10 C 95 100, 70 160, 80 520"/>
-              <rect class="t-block" x="20" y="238" width="34" height="22" rx="3"/><rect class="t-block" x="104" y="246" width="26" height="30" rx="3"/>
-              <rect class="t-block" x="200" y="224" width="40" height="18" rx="3"/><rect class="t-block" x="214" y="120" width="30" height="36" rx="3"/>
-              <rect class="t-block" x="24" y="470" width="40" height="26" rx="3"/><rect class="t-block" x="120" y="480" width="34" height="22" rx="3"/>
-            </svg>
-            <div class="map-search"><svg><use href="#i-search"/></svg> Search spots, lakes, rivers</div>
-            <div class="map-day"><svg><use href="#i-cal"/></svg> Today</div>
-            <span class="pin" style="left:24%;top:33%">71</span>
-            <span class="pin lo" style="left:66%;top:22%">65</span>
-            <span class="pin cluster" style="left:74%;top:40%">2</span>
-            <span class="pin pulse" style="left:50%;top:58%">82</span>
-            <span class="pin lo" style="left:18%;top:66%">67</span>
-            <span class="pin" style="left:84%;top:58%">73</span>
-            <span class="pin me" style="left:38%;top:46%"></span>
-            <div class="spot-card">
-              <div class="row">
-                <div><div class="spot-name">Old pier</div><div class="spot-meta">Pier · 1.2 km · Pike, perch, zander</div></div>
-                <div class="score">82</div>
-              </div>
-              <div class="chips"><span class="chip dark">Bite 05:30</span><span class="chip">Easy access</span><span class="chip">Quiet</span></div>
-            </div>
-          </div>
-          <div class="tabbar">
-            <div class="tab on"><span class="ico"><svg><use href="#i-map"/></svg></span>Map</div>
-            <div class="tab"><span class="ico"><svg><use href="#i-chat"/></svg></span>Coach</div>
-            <span class="tab-add"><svg><use href="#i-plus"/></svg></span>
-            <div class="tab"><span class="ico"><svg><use href="#i-people"/></svg></span>Community</div>
-            <div class="tab"><span class="ico"><svg><use href="#i-book"/></svg></span>Log</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Coach -->
-      <div class="phone side">
-        <div class="screen">
-          <div class="statusbar"><span>6:12</span><span class="dots"><i></i><i></i></span></div>
-          <div class="app-top"><div class="app-title">Fish Coach</div><div class="app-sub">Knows your spot, forecast and tackle</div></div>
-          <div class="chat">
-            <div class="msg me">What should I use for pike this week?</div>
-            <div class="msg ai">Water is clear and cooling. Go <b>early</b>, 05:30 to 07:30 at the old pier.<div class="lure-row"><span>Spinner · silver</span><span>12 cm</span></div></div>
-            <div class="msg-photo"></div>
-            <div class="msg ai">That's a <b>perch</b>, about 30 cm. Nice one.</div>
-          </div>
-          <div class="composer">Ask about anything fishing <i><svg><use href="#i-send"/></svg></i></div>
-          <div class="tabbar">
-            <div class="tab"><span class="ico"><svg><use href="#i-map"/></svg></span>Map</div>
-            <div class="tab on"><span class="ico"><svg><use href="#i-chat"/></svg></span>Coach</div>
-            <span class="tab-add"><svg><use href="#i-plus"/></svg></span>
-            <div class="tab"><span class="ico"><svg><use href="#i-people"/></svg></span>Community</div>
-            <div class="tab"><span class="ico"><svg><use href="#i-book"/></svg></span>Log</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Community -->
-      <div class="phone side far">
-        <div class="screen">
-          <div class="statusbar"><span>6:12</span><span class="dots"><i></i><i></i></span></div>
-          <div class="app-top"><div class="app-title">Community</div><div class="app-sub">Anglers, catches and friends</div></div>
-          <div class="log-body">
-            <div class="seg" style="grid-template-columns:1fr 1fr 1fr"><span class="on">Feed</span><span>Board</span><span>Friends</span></div>
-            <div class="catch" style="flex-direction:column;align-items:stretch">
-              <div style="display:flex;gap:8px;align-items:center"><i class="thumb plain" style="width:26px;height:26px;border-radius:50%"></i><div><b>Marta J.</b><span>Yesterday</span></div></div>
-              <i class="thumb" style="width:100%;height:120px;border-radius:12px"></i>
-              <b>Pike · 92 cm</b>
-              <span style="display:flex;gap:6px;align-items:center"><svg width="12" height="12"><use href="#i-heart"/></svg> 14</span>
-            </div>
-          </div>
-          <div class="tabbar">
-            <div class="tab"><span class="ico"><svg><use href="#i-map"/></svg></span>Map</div>
-            <div class="tab"><span class="ico"><svg><use href="#i-chat"/></svg></span>Coach</div>
-            <span class="tab-add"><svg><use href="#i-plus"/></svg></span>
-            <div class="tab on"><span class="ico"><svg><use href="#i-people"/></svg></span>Community</div>
-            <div class="tab"><span class="ico"><svg><use href="#i-book"/></svg></span>Log</div>
-          </div>
-        </div>
-      </div>
+      <p class="tiny">An example day. Drag across the hours to see when it's worth going.</p>
     </div>
   </section>
 
-  <!-- Marquee -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Piers</span><span>Boat ramps</span><span>River bends</span><span>Pike at dawn</span><span>Quiet lakes</span><span>Harbour walls</span><span>Perch on drop shot</span><span>Moonrise</span><span>Rising tide</span><span>Carp at dusk</span><span>Trout streams</span><span>Secret spots</span>
-      <span>Piers</span><span>Boat ramps</span><span>River bends</span><span>Pike at dawn</span><span>Quiet lakes</span><span>Harbour walls</span><span>Perch on drop shot</span><span>Moonrise</span><span>Rising tide</span><span>Carp at dusk</span><span>Trout streams</span><span>Secret spots</span>
-    </div>
-  </div>
-
-  <!-- Stats -->
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat reveal"><b>24</b><span>Fish Scores a day, one per hour</span></div>
-      <div class="stat reveal d1"><b>10</b><span>days of forecast with Pro</span></div>
-      <div class="stat reveal d2"><b>0</b><span>ads or ad trackers</span></div>
-      <div class="stat reveal d3"><b>EU</b><span>servers, in Frankfurt</span></div>
-    </div>
-  </div>
-
-  <!-- Problem -->
-  <section class="section">
+  <!-- Fish Coach -->
+  <section class="block" id="coach">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">The problem</span>
-        <h2 class="h-lg">Most trips are decided before you cast.</h2>
-        <p class="lead">Where you stand, when you go and what you tie on matter more than luck. FishIn answers all three before you leave the house.</p>
+      <h2 class="t-lg">Most trips are decided<br>before you cast.<br><span class="soft">Where, when and what to throw.<br>FishIn answers all three.</span></h2>
+
+      <div class="window">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="talk">
+          <div class="talk-me"><small>You</small><p>Where should I fish today, and what do I throw?</p></div>
+          <div class="talk-ai">
+            <small><span class="brand-mark"><svg><use href="#i-hook"/></svg></span>Fish Coach</small>
+            <p>Reed bay at sunset. The pressure is easing and moonrise lines up with dusk, so expect a short, strong spell.</p>
+            <p class="used">Used your spots, the forecast and your tackle box</p>
+          </div>
+        </div>
+        <div class="answers">
+          <div class="answer">
+            <div class="answer-art"><img src="assets/dusk-s.webp" alt="" loading="lazy" width="720" height="408"></div>
+            <h3>Reed bay</h3><p>Shore, 3.4 km away. Pike and carp recorded here.</p>
+          </div>
+          <div class="answer">
+            <div class="answer-art slices"><img src="assets/hours.webp" alt="" loading="lazy" width="720" height="408"><div aria-hidden="true"><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i></div></div>
+            <h3>18:40 to 20:40</h3><p>Moonrise at 19:10, sunset at 19:52.</p>
+          </div>
+          <div class="answer">
+            <div class="answer-art"><img src="assets/lure.webp" alt="" loading="lazy" width="1400" height="875"></div>
+            <h3>Silver spinner</h3><p>12 cm, already in your box. Slow, along the reed edge.</p>
+          </div>
+        </div>
       </div>
-      <div class="problems">
-        <a class="problem reveal" href="#map">
-          <span class="n">01</span>
-          <h3 class="h-md">Where to go</h3>
-          <p>Good water hides behind private roads and forum threads. FishIn puts piers, ramps and places to fish on one map, each with its own score.</p>
-          <span class="problem-link">The map <svg><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="problem reveal d1" href="#forecast">
-          <span class="n">02</span>
-          <h3 class="h-md">When to go</h3>
-          <p>Weather apps don't know fish. FishIn reads pressure, the moon, sunrise and tide into a single Fish Score for every hour.</p>
-          <span class="problem-link">Bite forecast <svg><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="problem reveal d2" href="#coach">
-          <span class="n">03</span>
-          <h3 class="h-md">What to throw</h3>
-          <p>A tackle box full of lures and no plan. Fish Coach picks the lure, colour and length for today's water from what you own.</p>
-          <span class="problem-link">Fish Coach <svg><use href="#i-arrow"/></svg></span>
-        </a>
-      </div>
+      <p class="tiny center">An example chat. Fish Coach is part of FishIn Pro and runs on Google Gemini.</p>
     </div>
   </section>
 
-  <!-- Features -->
-  <section class="section flush">
-    <div class="wrap">
-
-      <div class="feature" id="map">
-        <div class="feature-copy reveal">
-          <span class="eyebrow"><span class="eyebrow-n">01</span>Where · The map</span>
-          <h2 class="h-lg">Every place to fish, even without signal.</h2>
-          <p class="lead">Lakes, rivers, piers and ramps on a clean map. Every pin carries its Fish Score for the day, so the best water stands out at a glance.</p>
-          <ul class="points">
-            <li><svg><use href="#i-map"/></svg><div><b>Spots near you</b><span>Ratings for access, crowds and catch rate, and the fish recorded there.</span></div></li>
-            <li><svg><use href="#i-cloud-off"/></svg><div><b>Works offline</b><span>Spots you've seen stay on your phone. Save whole countries with Pro.</span></div></li>
-            <li><svg><use href="#i-lock"/></svg><div><b>Your own spots</b><span>Share them with everyone, keep them between friends, or keep them to yourself.</span></div></li>
-          </ul>
+  <!-- Features: list stays put, screens scroll past -->
+  <section class="block" id="features">
+    <div class="wrap split">
+      <div class="split-copy">
+        <h2 class="t-lg">Everything you need at the water.</h2>
+        <div class="split-list">
+          <a href="#map" class="on"><b>Map</b><span><em>Lakes, rivers, piers and ramps, each with its own score. Spots you've seen still open without signal.</em></span></a>
+          <a href="#forecast"><b>Bite forecast</b><span><em>Hour by hour, from weather, pressure, the moon, and tides or river flow. Tap a bar to see why.</em></span></a>
+          <a href="#log"><b>Logbook</b><span><em>Add the fish. The spot, time, weather, lure and rig are saved with it.</em></span></a>
+          <a href="#community"><b>Community</b><span><em>Share catches with friends or every angler. Exact coordinates are never shown.</em></span></a>
         </div>
-        <div class="feature-visual reveal d1" aria-hidden="true">
-          <div class="phone">
-            <div class="screen">
-              <div class="statusbar"><span>6:12</span><span class="dots"><i></i><i></i></span></div>
-              <div class="map">
-                <svg class="terrain" viewBox="0 0 272 520" preserveAspectRatio="xMidYMid slice">
-                  <rect class="t-land" width="272" height="520"/>
-                  <path class="t-water" d="M-10 140 C 60 160, 120 100, 180 140 S 260 220, 290 190 L 290 360 C 240 330, 200 380, 140 350 S 40 300, -10 330 Z"/>
-                  <path class="t-water" d="M60 520 C 70 470, 40 430, 60 400 L 76 400 C 58 430, 88 470, 78 520 Z"/>
-                  <path class="t-road" d="M-10 430 C 80 410, 160 450, 290 420"/>
-                  <path class="t-road" d="M200 -10 C 210 60, 230 80, 240 150"/>
-                  <rect class="t-block" x="120" y="462" width="40" height="26" rx="3"/><rect class="t-block" x="200" y="470" width="30" height="22" rx="3"/>
-                  <rect class="t-block" x="30" y="96" width="44" height="26" rx="3"/><rect class="t-block" x="110" y="90" width="30" height="30" rx="3"/>
-                </svg>
-                <div class="map-search"><svg><use href="#i-search"/></svg> Search spots, lakes, rivers</div>
-                <div class="map-day"><svg><use href="#i-cal"/></svg> Today</div>
-                <span class="pin lo" style="left:22%;top:34%">66</span>
-                <span class="pin" style="left:60%;top:30%">72</span>
-                <span class="pin pulse" style="left:42%;top:52%">76</span>
-                <span class="pin cluster" style="left:80%;top:44%">3</span>
-                <span class="pin me" style="left:30%;top:78%"></span>
-                <div class="spot-card">
-                  <div class="row">
-                    <div><div class="spot-name">Reed bay</div><div class="spot-meta">Shore · 3.4 km · Pike, carp</div></div>
-                    <div class="score">76</div>
-                  </div>
-                  <div class="chips"><span class="chip dark">Best 19:40</span><span class="chip">Boat ramp</span><span class="chip">Parking</span></div>
-                </div>
-              </div>
-            </div>
+      </div>
+      <div class="split-panels">
+        <figure class="fp" id="map">
+          <figcaption><b>Map</b><span>Lakes, rivers, piers and ramps, each with its own score. Spots you've seen still open without signal.</span></figcaption>
+          <div class="fp-stage">
+            <img class="fp-bg" src="assets/bg-map.webp" alt="" loading="lazy" width="1300" height="1151">
+            <div class="device"><img src="assets/app/map.webp" alt="FishIn map with fishing spots along a river, each pin showing its Fish Score" loading="lazy" width="660" height="1438"></div>
           </div>
-        </div>
-      </div>
+        </figure>
 
-      <div class="feature flip" id="forecast">
-        <div class="feature-copy reveal">
-          <span class="eyebrow"><span class="eyebrow-n">02</span>When · Bite forecast</span>
-          <h2 class="h-lg">Know the hour, not just the day.</h2>
-          <p class="lead">Hour-by-hour bite chances from weather, pressure and the moon. Tap any bar to see why it scores what it does.</p>
-          <ul class="points">
-            <li><svg><use href="#i-gauge"/></svg><div><b>Fish Score</b><span>One number from the bite, the spot and the conditions there.</span></div></li>
-            <li><svg><use href="#i-moon"/></svg><div><b>Moon and sun</b><span>Feeding spells around moonrise, moonset, sunrise and sunset.</span></div></li>
-            <li><svg><use href="#i-wave"/></svg><div><b>Tides and rivers</b><span>High and low water on the coast, river flow inland. Moving water fishes best.</span></div></li>
-          </ul>
-        </div>
-        <div class="feature-visual reveal d1" aria-hidden="true">
-          <div class="phone">
-            <div class="screen">
-              <div class="statusbar"><span>6:12</span><span class="dots"><i></i><i></i></span></div>
-              <div class="app-top"><div class="app-title">Reed bay</div><div class="app-sub">Bite forecast</div></div>
-              <div class="fc-body">
-                <div class="days">
-                  <div class="day">Today<b>18</b></div>
-                  <div class="day on">Sun<b>19</b></div>
-                  <div class="day lock">Mon<b>20</b></div>
-                  <div class="day lock">Tue<b>21</b></div>
-                </div>
-                <div class="big-score">
-                  <div class="num">76<small>/100</small></div>
-                  <div class="lbl">Best window 18:40 – 20:40</div>
-                  <div class="bars">
-                    <i style="height:30%"></i><i class="mid" style="height:50%"></i><i class="mid" style="height:56%"></i><i style="height:40%"></i><i style="height:28%"></i><i style="height:24%"></i><i style="height:30%"></i><i style="height:36%"></i><i class="mid" style="height:50%"></i><i style="height:38%"></i><i style="height:30%"></i><i style="height:34%"></i><i class="mid" style="height:48%"></i><i class="mid" style="height:60%"></i><i class="hi" style="height:82%"></i><i class="hi" style="height:100%"></i><i class="hi" style="height:86%"></i><i class="mid" style="height:54%"></i><i style="height:32%"></i><i style="height:22%"></i>
-                  </div>
-                  <div class="bar-axis"><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span></div>
-                </div>
-                <div class="fc-list">
-                  <div class="fc-item"><span class="ic"><svg><use href="#i-sun"/></svg></span><div><b>Sunset 19:52</b><span>The hour either side is prime time</span></div></div>
-                  <div class="fc-item"><span class="ic"><svg><use href="#i-moon"/></svg></span><div><b>Moonrise 19:10</b><span>Short feeding spell</span></div></div>
-                  <div class="fc-item"><span class="ic"><svg><use href="#i-gauge"/></svg></span><div><b>Pressure steady</b><span>1016 hPa, slowly falling</span></div></div>
-                </div>
-              </div>
-            </div>
+        <figure class="fp" id="forecast">
+          <figcaption><b>Bite forecast</b><span>Hour by hour, from weather, pressure, the moon, and tides or river flow. Tap a bar to see why.</span></figcaption>
+          <div class="fp-stage">
+            <img class="fp-bg" src="assets/bg-forecast.webp" alt="" loading="lazy" width="1300" height="1151">
+            <div class="device"><img src="assets/app/forecast.webp" alt="Bite forecast for one spot: Fish Score 72, with the reasons and the next days below" loading="lazy" width="660" height="1438"></div>
           </div>
-        </div>
-      </div>
+        </figure>
 
-      <div class="feature" id="coach">
-        <div class="feature-copy reveal">
-          <span class="eyebrow"><span class="eyebrow-n">03</span>What · Fish Coach · Pro</span>
-          <h2 class="h-lg">A guide that knows your water.</h2>
-          <p class="lead">Ask anything about fishing, or send a photo of a fish, lure or rig. Fish Coach runs on Google Gemini and knows where you are, the forecast, the fish there and your tackle box, and remembers what you tell it.</p>
-          <ul class="points">
-            <li><svg><use href="#i-chat"/></svg><div><b>Ask in plain words</b><span>"Why am I getting bites but no hookups?"</span></div></li>
-            <li><svg><use href="#i-search"/></svg><div><b>Photo scan</b><span>Identify a fish, or photograph a lure and its type, colour and size are filled in.</span></div></li>
-            <li><svg><use href="#i-box"/></svg><div><b>Lure picks and briefs</b><span>When to go, where to stand and what to throw, from what's already in your box.</span></div></li>
-          </ul>
-        </div>
-        <div class="feature-visual reveal d1" aria-hidden="true">
-          <div class="phone">
-            <div class="screen">
-              <div class="statusbar"><span>6:12</span><span class="dots"><i></i><i></i></span></div>
-              <div class="app-top"><div class="app-title">Fish Coach</div><div class="app-sub">Knows your spot, forecast and tackle</div></div>
-              <div class="chat">
-                <div class="msg me">Where should I fish today?</div>
-                <div class="msg ai">Reed bay at sunset. The pressure is easing and moonrise lines up with dusk, so expect a short, strong spell from <b>18:40</b>.</div>
-                <div class="msg me">And what do I throw?</div>
-                <div class="msg ai">Your <b>silver spinner</b>, 12 cm. Fish it slow along the reed edge.<div class="lure-row"><span>In your box</span><span>Silver</span><span>12 cm</span></div></div>
-                <div class="msg ai typing"><i></i><i></i><i></i></div>
-              </div>
-              <div class="composer">Ask about anything fishing <i><svg><use href="#i-send"/></svg></i></div>
-            </div>
+        <figure class="fp" id="log">
+          <figcaption><b>Logbook</b><span>Add the fish. The spot, time, weather, lure and rig are saved with it.</span></figcaption>
+          <div class="fp-stage">
+            <img class="fp-bg" src="assets/bg-log.webp" alt="" loading="lazy" width="1300" height="1151">
+            <div class="device"><img src="assets/app/log.webp" alt="Logbook with catch stats, personal bests and a logged trout" loading="lazy" width="660" height="1438"></div>
           </div>
-        </div>
-      </div>
+        </figure>
 
-    </div>
-  </section>
-
-  <!-- Real screens -->
-  <section class="section flush" id="screens">
-    <div class="wrap">
-      <div class="section-head center reveal">
-        <span class="eyebrow">Straight from the app</span>
-        <h2 class="h-lg">Calm on the outside. Sharp on the water.</h2>
-        <p class="lead">Real screens from FishIn. Black, white and grey, so your catches are the only colour.</p>
-      </div>
-      <div class="shots">
-        <figure class="shot reveal">
-          <div class="shot-frame"><img src="assets/screen-map.webp" alt="FishIn map with fishing spots along a river, each pin showing its Fish Score" loading="lazy" width="540" height="1213"></div>
-          <figcaption>Map<span>Scores on every spot</span></figcaption>
-        </figure>
-        <figure class="shot reveal d1">
-          <div class="shot-frame"><img src="assets/screen-coach.webp" alt="Fish Coach tab with chat, forecast and saved reports" loading="lazy" width="540" height="1145"></div>
-          <figcaption>Coach<span>Ask, scan, plan</span></figcaption>
-        </figure>
-        <figure class="shot reveal d2">
-          <div class="shot-frame"><img src="assets/screen-log.webp" alt="Logbook with catch stats, personal bests and a logged trout" loading="lazy" width="540" height="1145"></div>
-          <figcaption>Logbook<span>Stats and personal bests</span></figcaption>
-        </figure>
-        <figure class="shot reveal d3">
-          <div class="shot-frame"><img src="assets/screen-community.webp" alt="Community feed showing a shared brown trout catch" loading="lazy" width="540" height="1133"></div>
-          <figcaption>Community<span>Catches from friends</span></figcaption>
+        <figure class="fp" id="community">
+          <figcaption><b>Community</b><span>Share catches with friends or every angler. Exact coordinates are never shown.</span></figcaption>
+          <div class="fp-stage">
+            <img class="fp-bg" src="assets/bg-community.webp" alt="" loading="lazy" width="1300" height="1151">
+            <div class="device"><img src="assets/app/community.webp" alt="Community feed showing a shared trout catch" loading="lazy" width="660" height="1438"></div>
+          </div>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- Demo tabs -->
-  <section class="section flush" id="demo">
+  <!-- Questions -->
+  <section class="block">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">See it work</span>
-        <h2 class="h-lg">Point, build, log.</h2>
-        <p class="lead">The three things anglers do most, start to finish.</p>
+      <h2 class="t-lg">Ask anything.<br>Get a straight answer.</h2>
+      <div class="asks">
+        <button type="button" class="ask" aria-expanded="false"><b>Why am I getting bites but no hookups?</b><span>Often the hook is too big or blunt. Go one size down, sharpen the point, and wait a beat before you strike.</span><i class="plus"></i></button>
+        <button type="button" class="ask" aria-expanded="false"><b>Which knot joins braid to fluorocarbon?</b><span>The FG knot. It's the slimmest join and runs through the guides. With cold hands, tie a double uni.</span><i class="plus"></i></button>
+        <button type="button" class="ask" aria-expanded="false"><b>What lure for perch in cloudy water?</b><span>One they can feel. Try a bright spinner or a paddle tail, fished slowly near the bottom.</span><i class="plus"></i></button>
+        <button type="button" class="ask" aria-expanded="false"><b>How deep should I set my float for roach?</b><span>Plumb the depth first. Start with the bait just touching bottom, then go shallower if bites stop.</span><i class="plus"></i></button>
+        <button type="button" class="ask" aria-expanded="false"><b>Is falling pressure good for pike?</b><span>Often, yes. A slow fall ahead of a front tends to get them moving. Go before the weather turns.</span><i class="plus"></i></button>
+        <button type="button" class="ask" aria-expanded="false"><b>How do I release a trout safely?</b><span>Wet your hands and keep it in the water. Hold it facing the current until it swims off by itself.</span><i class="plus"></i></button>
       </div>
-      <div class="demo">
-        <div class="demo-tabs reveal" role="tablist" aria-label="FishIn features">
-          <button class="demo-tab" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="true" type="button">
-            <span class="n">1</span>
-            <span><b>Scan a lure</b><span class="d">Photograph a lure and its type, colours, size and target fish are filled in, ready for your tackle box. Pro, on Google Gemini.</span></span>
-          </button>
-          <button class="demo-tab" role="tab" id="tab-rig" aria-controls="panel-rig" aria-selected="false" tabindex="-1" type="button">
-            <span class="n">2</span>
-            <span><b>Build a rig</b><span class="d">Start from one of 5 ready-made rigs or from scratch, place every part and see the distances on the line.</span></span>
-          </button>
-          <button class="demo-tab" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false" tabindex="-1" type="button">
-            <span class="n">3</span>
-            <span><b>Log a catch</b><span class="d">Species, length and a photo. The spot, time, weather, lure and rig are saved with it automatically.</span></span>
-          </button>
-        </div>
-        <div class="demo-stage reveal d1">
-          <div class="feature-visual" aria-hidden="true">
-            <div class="phone" style="position:relative">
-              <span class="example-tag">Example</span>
-              <div class="screen">
-                <div class="statusbar"><span>6:12</span><span class="dots"><i></i><i></i></span></div>
-
-                <div class="demo-panel" id="panel-scan" role="tabpanel" aria-labelledby="tab-scan">
-                  <div class="app-top"><div class="app-title">Scan a lure</div><div class="app-sub">Tackle box</div></div>
-                  <div class="scan-photo"><i class="lure"></i><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><i class="beam"></i></div>
-                  <div class="result">
-                    <div class="result-head"><b>Inline spinner</b><span class="chip dark">Found</span></div>
-                    <dl class="kv">
-                      <dt>Colours</dt><dd>Silver, black</dd>
-                      <dt>Size</dt><dd>5 cm · 10 g</dd>
-                      <dt>For</dt><dd>Pike, perch, trout</dd>
-                      <dt>Notes</dt><dd>Flashy blade, best in clear water</dd>
-                    </dl>
-                    <div class="mini-btn">Add to tackle box</div>
-                  </div>
-                </div>
-
-                <div class="demo-panel" id="panel-rig" role="tabpanel" aria-labelledby="tab-rig" hidden>
-                  <div class="app-top"><div class="app-title">Float and worm</div><div class="app-sub">Rig builder</div></div>
-                  <div class="rig-v" style="height:330px">
-                    <div class="rig-col">
-                      <span class="rig-node rig-float" style="top:16%"></span>
-                      <span class="rig-node rig-shot" style="top:56%"></span>
-                      <span class="rig-node rig-shot" style="top:72%"></span>
-                      <span class="rig-node rig-hook" style="top:90%"></span>
-                    </div>
-                    <div class="rig-labels">
-                      <div style="top:16%"><b>Waggler · 3 g</b><span>150 cm above hook</span></div>
-                      <div style="top:56%"><b>Split shot</b><span>40 cm above hook</span></div>
-                      <div style="top:72%"><b>Split shot</b><span>15 cm above hook</span></div>
-                      <div style="top:90%"><b>Hook 10 · worm</b><span>Mono 0.30 mm</span></div>
-                    </div>
-                  </div>
-                  <div class="rig-meta"><span class="chip dark">Mono 0.30</span><span class="chip">Improved clinch</span><span class="chip">Perch, roach</span></div>
-                </div>
-
-                <div class="demo-panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
-                  <div class="app-top"><div class="app-title">New catch</div><div class="app-sub">Logbook</div></div>
-                  <div class="form">
-                    <div class="catch" style="border:0;padding:0"><i class="thumb" style="width:100%;height:110px;border-radius:14px"></i></div>
-                    <div class="field"><small>Species</small><b>Pike</b></div>
-                    <div class="field-row">
-                      <div class="field"><small>Length</small><b>84 cm</b></div>
-                      <div class="field"><small>Weight</small><b>4.2 kg</b></div>
-                    </div>
-                    <div class="field toggle"><b>Released</b><i></i></div>
-                    <div class="auto">
-                      <small>Saved with it</small>
-                      <div><svg><use href="#i-map"/></svg> Reed bay · 06:12</div>
-                      <div><svg><use href="#i-gauge"/></svg> 14°C · 1016 hPa falling · wind 3 m/s</div>
-                      <div><svg><use href="#i-box"/></svg> Silver spinner</div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <p class="tiny center">Example questions and answers. Tap one to read it.</p>
     </div>
   </section>
 
-  <!-- Bento -->
-  <section class="section" id="tackle">
+  <!-- Tackle -->
+  <section class="block" id="tackle">
     <div class="wrap">
-      <div class="section-head center reveal">
-        <span class="eyebrow">Everything else</span>
-        <h2 class="h-lg">The whole tackle bag, in your pocket.</h2>
-        <p class="lead">The small tools you reach for on the bank, made calm and quick.</p>
-      </div>
-      <div class="bento">
-        <div class="card c-4 reveal">
-          <h3 class="h-md">Catch log</h3>
-          <p>Log a fish in seconds. Where, when, the weather and the lure are saved with it, so you learn what works.</p>
-          <div class="visual">
-            <div class="pb" style="grid-template-columns:repeat(4,1fr)">
-              <div><b>84 cm</b><span>Personal best</span></div>
-              <div><b>27</b><span>Catches this year</span></div>
-              <div><b>Spinner</b><span>Best lure</span></div>
-              <div><b>81%</b><span>Released</span></div>
-            </div>
+      <h2 class="t-lg">Small tools,<br>ready on the bank.</h2>
+      <div class="tools">
+        <div class="tool full">
+          <div class="tool-copy">
+            <h3>Build a rig</h3>
+            <p>Start from one of 5 ready-made rigs or from scratch. Swap parts, set the distances and see which knot goes where.</p>
+          </div>
+          <div class="rig-art" role="img" aria-label="Float rig in the water: a float, two split shots and a size 10 hook with a worm">
+            <img src="assets/rig.webp" alt="" loading="lazy" width="1200" height="1108">
+            <span style="top:25%"><b>Waggler</b>3 g</span>
+            <span class="l" style="top:49.5%"><b>Split shot</b>40 cm from the hook</span>
+            <span style="top:61.3%"><b>Split shot</b>15 cm from the hook</span>
+            <span class="l" style="top:80%"><b>Hook, size 10</b>with a worm</span>
           </div>
         </div>
-        <div class="card c-2 reveal d1">
-          <h3 class="h-md">Screen ruler</h3>
-          <p>Measure small fish or lures right on the screen.</p>
-          <div class="visual" aria-hidden="true">
-            <div class="ruler"></div>
-            <div class="ruler-labels"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
-          </div>
-        </div>
-        <a class="card c-2 reveal" href="/knots/">
-          <h3 class="h-md">16 knots</h3>
-          <p>Step by step, picked for your line. Read every guide free on the web.</p>
-          <div class="visual knot-list">
-            <div>Palomar <span>Braid to lure</span></div>
-            <div>FG knot <span>Braid to fluoro</span></div>
-            <div>All 16 knots <span>→</span></div>
-          </div>
+        <a class="tool pic" href="/knots/">
+          <h3>Tie a knot</h3>
+          <p>16 knots, step by step, picked for your line. All free to read on the web.</p>
+          <div class="tool-art knot-art"><div class="device"><img src="assets/app/knots.webp" alt="Knot list in the app: improved clinch, Palomar, uni knot and more" loading="lazy" width="660" height="1438"></div></div>
         </a>
-        <div class="card c-2 reveal d1">
-          <h3 class="h-md">Rig builder</h3>
-          <p>5 ready-made rigs, or build your own. Pro can design one with AI.</p>
-          <div class="visual rig" aria-hidden="true">
-            <span class="part fill">Main line</span><span class="line"></span><span class="part">Swivel</span><span class="line"></span><span class="part">Hook</span>
-          </div>
+        <div class="tool pic">
+          <h3>Scan a lure</h3>
+          <p>Take a photo. Type, colours, size and target fish are filled in for your tackle box. Pro.</p>
+          <div class="tool-art scan"><img src="assets/lure.webp" alt="Silver spinner lying on a wooden jetty" loading="lazy" width="1400" height="875"><i aria-hidden="true"></i><div><b>Inline spinner, silver</b>Pike, perch, trout</div></div>
         </div>
-        <div class="card c-2 reveal d2">
-          <h3 class="h-md">Tackle box</h3>
-          <p>Every lure you own, so advice fits your kit.</p>
-          <div class="visual box-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="card c-3 dark reveal">
-          <h3 class="h-md">Fish with friends</h3>
-          <p>Share catches with friends or every angler, keep secret spots between friends, and climb the leaderboard.</p>
-          <div class="visual">
-            <div class="avatars" aria-hidden="true"><i>AK</i><i>MJ</i><i>TL</i><i>+5</i></div>
-            <div class="board">
-              <div><span>1 · Marta J.</span><span>92 cm pike</span></div>
-              <div><span>2 · You</span><span>84 cm pike</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="card c-3 reveal d1">
-          <h3 class="h-md">Offline countries</h3>
-          <p>Save every fishing spot of a country for trips without signal.</p>
-          <div class="visual countries">
-            <div>Norway <span class="bar"><i style="width:100%"></i></span><span>Saved</span></div>
-            <div>Sweden <span class="bar"><i style="width:64%"></i></span><span>64%</span></div>
-          </div>
-        </div>
+        <div class="tool small"><h3>Measure a fish</h3><p>A ruler on your screen for small fish and lures.</p></div>
+        <div class="tool small"><h3>Save a country</h3><p>Every fishing spot of a country on your phone, for trips without signal. Pro.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Privacy promise -->
-  <section class="section band" id="privacy">
+  <!-- Privacy -->
+  <section class="block" id="privacy">
     <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Your spots stay yours</span>
-        <h2 class="h-lg">Private by default.</h2>
-        <p class="lead">A good spot is worth more than gold. FishIn is built so it stays where you put it.</p>
-      </div>
-      <div class="promise">
-        <div class="promise-item reveal">
-          <svg><use href="#i-ban"/></svg>
-          <h3>No ads, no ad trackers</h3>
-          <p>No advertising, and your data is never sold. Anonymous usage counts can be switched off in Settings.</p>
-        </div>
-        <div class="promise-item reveal d1">
-          <svg><use href="#i-lock"/></svg>
-          <h3>You choose who sees</h3>
-          <p>Everyone, friends only, or just you, per spot. Your notes are always private.</p>
-        </div>
-        <div class="promise-item reveal d2">
-          <svg><use href="#i-server"/></svg>
-          <h3>Kept in the EU</h3>
-          <p>Accounts and photos live on our own server in Frankfurt, Germany.</p>
-        </div>
-        <div class="promise-item reveal d3">
-          <svg><use href="#i-trash"/></svg>
-          <h3>Gone in one tap</h3>
-          <p>Delete your account in the app and your data goes with it.</p>
-        </div>
-      </div>
-
-      <!-- Compare -->
-      <div class="subhead reveal" id="compare">
-        <h3 class="h-md">We never burn your spots.</h3>
-        <p>What changes when a fishing app is built around the angler instead of the ad feed.</p>
-      </div>
-      <div class="compare reveal" role="table" aria-label="FishIn compared with a typical fishing app">
-        <div class="compare-row compare-head" role="row"><div role="columnheader"></div><div role="columnheader">FishIn</div><div role="columnheader">Many fishing apps</div></div>
-        <div class="compare-row" role="row"><div role="rowheader">Your spots and catches</div><div role="cell"><svg><use href="#i-check"/></svg>Private by default. You pick everyone, friends or only you</div><div role="cell">Often public, or shown to other users by default</div></div>
-        <div class="compare-row" role="row"><div role="rowheader">Exact catch location</div><div role="cell"><svg><use href="#i-check"/></svg>Never shown on shared catches</div><div role="cell">Sometimes visible on the post or map</div></div>
-        <div class="compare-row" role="row"><div role="rowheader">No signal at the water</div><div role="cell"><svg><use href="#i-check"/></svg>Saved spots work offline; whole countries with Pro</div><div role="cell">Often needs a connection to load the map</div></div>
-        <div class="compare-row" role="row"><div role="rowheader">Ads and trackers</div><div role="cell"><svg><use href="#i-check"/></svg>No ads or ad trackers. Basic anonymous usage counts, optional</div><div role="cell">Often ads in the feed and ad trackers in the app</div></div>
-        <div class="compare-row" role="row"><div role="rowheader">Free features</div><div role="cell"><svg><use href="#i-check"/></svg>Map, forecast, log, tackle box and friends</div><div role="cell">Core features often behind the paywall</div></div>
-      </div>
-      <div class="compare-foot">
-        <p class="compare-note">"Many fishing apps" describes common patterns in the category, not any one app.</p>
-        <a class="promise-link" href="privacy.html">Read the privacy policy <svg><use href="#i-arrow"/></svg></a>
-      </div>
+      <p class="t-lg say">Your secret spots stay secret. <span class="soft">You choose who sees each one: everyone, your friends, or only you. No ads, no ad trackers, and your data is never sold.</span></p>
+      <p class="facts">Accounts and photos live on our own server in Frankfurt, Germany.<br>Delete your account in the app and your data goes with it.</p>
+      <a class="btn btn-soft" href="privacy.html">Read the privacy policy</a>
     </div>
   </section>
 
   <!-- How -->
-  <section class="section" id="how">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">How it works</span>
-        <h2 class="h-lg">From couch to cast in three steps.</h2>
-      </div>
-      <div class="steps">
-        <div class="step reveal">
-          <div class="n">1</div>
-          <h3 class="h-md">Install</h3>
-          <p>Get FishIn from Google Play. No account needed: start as a guest and sign in later, everything comes with you.</p>
-        </div>
-        <div class="step reveal d1">
-          <div class="n">2</div>
-          <h3 class="h-md">Pick a spot</h3>
-          <p>Open the map, find water near you and star it. Its bite forecast is one tap away.</p>
-        </div>
-        <div class="step reveal d2">
-          <div class="n">3</div>
-          <h3 class="h-md">Go and log it</h3>
-          <p>Fish the best window, then log the catch with the + button. Next time, FishIn knows what worked.</p>
-        </div>
-      </div>
+  <section class="block" id="how">
+    <div class="wrap narrow">
+      <h2 class="t-lg">From couch to cast<br>in three steps.</h2>
+      <ol class="setup">
+        <li>
+          <h3>Install FishIn</h3>
+          <p>Start as a guest. If you sign in later, everything you saved comes with you.</p>
+          <div class="install">
+            <span class="qr-tile" aria-hidden="true"><svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#000" d="M0 0.5h7m3 0h1m2 0h1m4 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h5m3 0h3m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m5 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h5m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h10m2 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h1m2 0h2m5 0h2m1 0h1m-25 1h1m1 0h5m3 0h1m1 0h3m2 0h1m4 0h3m1 0h5m-30 1h3m3 0h1m2 0h3m3 0h1m1 0h3m2 0h2m1 0h2m1 0h4m-32 1h4m1 0h1m3 0h1m4 0h1m1 0h1m3 0h2m5 0h1m1 0h2m-32 1h1m1 0h1m1 0h2m1 0h2m3 0h1m5 0h5m1 0h2m2 0h3m-30 1h4m1 0h2m2 0h3m2 0h1m1 0h3m2 0h4m1 0h3m-30 1h4m3 0h1m8 0h5m2 0h1m2 0h1m3 0h3m-32 1h2m1 0h1m1 0h4m5 0h1m6 0h1m2 0h3m1 0h1m1 0h1m-32 1h1m2 0h3m1 0h3m1 0h1m2 0h2m4 0h4m1 0h2m3 0h1m-30 1h2m1 0h3m2 0h1m1 0h3m2 0h3m3 0h2m1 0h1m1 0h2m3 0h1m-33 1h3m4 0h2m2 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h4m-33 1h1m3 0h1m1 0h2m1 0h3m1 0h1m1 0h3m2 0h1m5 0h3m1 0h2m-32 1h3m2 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h4m-30 1h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m4 0h1m2 0h1m2 0h2m-30 1h2m1 0h2m2 0h1m1 0h1m1 0h2m3 0h5m2 0h2m1 0h1m2 0h1m2 0h1m-33 1h1m2 0h1m1 0h4m2 0h1m3 0h3m4 0h1m6 0h1m1 0h1m-32 1h1m3 0h1m6 0h3m5 0h6m4 0h3m-32 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2m-25 1h1m1 0h1m1 0h1m3 0h1m2 0h2m3 0h1m3 0h1m1 0h3m-33 1h7m6 0h3m1 0h1m4 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m4 0h4m1 0h1m1 0h5m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h2m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h4m1 0h1m1 0h2m2 0h2m2 0h1m-31 1h1m5 0h1m3 0h1m1 0h1m2 0h1m4 0h4m1 0h2m1 0h3m-31 1h7m1 0h3m3 0h1m1 0h2m1 0h1m2 0h3m2 0h1m3 0h1"/></svg></span>
+            <div>
+              <b class="on-pc">Scan with your Android phone</b>
+              <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.daev.fishin" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg> Get it on Google Play</a>
+              <small>Using an iPhone? <a href="mailto:contact@fishinapp.site?subject=Tell%20me%20when%20FishIn%20is%20on%20iPhone">Get told when FishIn comes to iOS</a></small>
+            </div>
+          </div>
+        </li>
+        <li><h3>Pick a spot</h3><p>Open the map, find water near you and star it. Its bite forecast is one tap away.</p></li>
+        <li><h3>Go and log it</h3><p>Fish the best window, then log the catch with the + button. Next time, FishIn knows what worked.</p></li>
+      </ol>
     </div>
   </section>
 
   <!-- Pricing -->
-  <section class="section flush" id="pricing">
+  <section class="block" id="pricing">
     <div class="wrap">
-      <div class="section-head center reveal">
-        <span class="eyebrow">Pricing</span>
-        <h2 class="h-lg">Free to fish. Pro to go further.</h2>
-        <p class="lead">Maps, spots, the 2-day forecast, your log, tackle box and friends stay free.</p>
-      </div>
+      <h2 class="t-lg">Free to fish.<br>Pro to go further.</h2>
       <div class="plans">
-        <div class="plan reveal">
-          <div class="plan-name">Free <span class="plan-tag">Forever</span></div>
+        <div class="plan">
           <div class="plan-price">Free</div>
           <p class="plan-note">Everything you need for the next trip.</p>
           <ul>
@@ -754,10 +324,8 @@
           </ul>
           <a class="btn btn-line" href="https://play.google.com/store/apps/details?id=com.daev.fishin" target="_blank" rel="noopener">Download free</a>
         </div>
-        <div class="plan pro reveal d1">
-          <span class="plan-flag">For regulars</span>
-          <div class="plan-name">FishIn Pro <span class="plan-tag">AI</span></div>
-          <div class="plan-price">Pro<small>monthly or yearly</small></div>
+        <div class="plan pro">
+          <div class="plan-price">FishIn Pro<small>monthly or yearly</small></div>
           <p class="plan-note">Your personal fishing guide, powered by Google Gemini.</p>
           <ul>
             <li><svg><use href="#i-check"/></svg><div>400 monthly AI credits<span>For Fish Coach, briefs, lure scanner &amp; rig AI</span></div></li>
@@ -775,14 +343,10 @@
   </section>
 
   <!-- FAQ -->
-  <section class="section" id="faq">
-    <div class="wrap faq-grid">
-      <div class="section-head reveal">
-        <span class="eyebrow">FAQ</span>
-        <h2 class="h-lg">Questions, answered.</h2>
-        <p class="lead">Anything else? Ask Fish Coach, or email <a href="mailto:contact@fishinapp.site" style="color:var(--ink);border-bottom:1px solid var(--silver)">contact@fishinapp.site</a>.</p>
-      </div>
-      <div class="faq reveal d1">
+  <section class="block" id="faq">
+    <div class="wrap narrow">
+      <h2 class="t-lg">Frequently asked questions</h2>
+      <div class="faq">
         <details>
           <summary>Is FishIn free?<span class="plus"></span></summary>
           <p>Yes. Maps, spots, the 2-day forecast, your catch log, tackle box and friends are free. FishIn Pro adds the AI features, a 10-day forecast, photo backup and offline countries.</p>
@@ -816,20 +380,21 @@
           <p>Cancel Pro anytime in Google Play › Subscriptions; it stays on until the end of the period you paid for. To delete your account, open Settings › Account › Delete account in the app, or see <a href="delete-account.html">how to delete your account</a>.</p>
         </details>
       </div>
+      <p class="tiny center">Anything else? Email <a href="mailto:contact@fishinapp.site">contact@fishinapp.site</a></p>
     </div>
   </section>
 
-  <!-- Final CTA -->
-  <section class="section flush">
-    <div class="wrap">
-      <div class="final reveal">
-        <div class="final-rings" aria-hidden="true"></div>
-        <span class="eyebrow">Get started</span>
-        <h2 class="h-xl">Tight lines <mark>start here.</mark></h2>
-        <p class="lead">Install FishIn, open the map and find your next spot in under a minute.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-light" href="https://play.google.com/store/apps/details?id=com.daev.fishin" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg> Get it on Google Play</a>
-          <a class="btn btn-line" href="#pricing">Compare plans</a>
+  <!-- Final -->
+  <section class="block last">
+    <div class="end-wrap">
+      <div class="end">
+        <img src="assets/dusk.webp" alt="" loading="lazy" width="2000" height="1181">
+        <div>
+          <h2 class="t-xl">The fish keep a schedule.<br>Now you have it.</h2>
+          <div class="hero-ctas">
+            <a class="btn btn-light" href="https://play.google.com/store/apps/details?id=com.daev.fishin" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg> Get it on Google Play</a>
+            <a class="btn btn-glass" href="#pricing">Compare plans</a>
+          </div>
         </div>
       </div>
     </div>
@@ -890,5 +455,6 @@
 </footer>
 
 <script src="script.js?v=16"></script>
+<script src="home.js?v=1"></script>
 </body>
 </html>
