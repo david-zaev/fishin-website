@@ -1126,6 +1126,7 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 900px) {
   /* Menu becomes a full-height sheet */
   .nav.open .mobile-menu {
+    position: absolute; top: 100%; left: 0; right: 0;
     display: flex; flex-direction: column; height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain;
     background: var(--canvas); padding-bottom: calc(24px + env(safe-area-inset-bottom));
   }
@@ -1142,7 +1143,9 @@ html { -webkit-tap-highlight-color: transparent; }
   .nav.open .mobile-menu > :nth-child(6) { animation-delay: .15s; }
   .nav.open .mobile-menu > :nth-child(7) { animation-delay: .18s; }
   .nav.open .mobile-menu > :nth-child(8) { animation-delay: .21s; }
-  :root.menu-open, :root.menu-open body { overflow: hidden; }
+  /* Lock the page only. If body clips too, it becomes its own scroller and the sticky nav jumps off screen. */
+  :root.menu-open { overflow: hidden; }
+  :root.menu-open body { overflow: visible; }
   .nav.open { background: var(--canvas); }
 }
 @keyframes menu-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
