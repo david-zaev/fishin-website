@@ -78,6 +78,27 @@ body { letter-spacing: 0; font-feature-settings: normal; }
 .day-chart input { position: absolute; left: 0; top: -20px; width: 100%; height: 168px; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
 .day-chart:has(input:focus-visible) .day-bars { outline: 2px solid #fff; outline-offset: 8px; border-radius: 4px; }
 
+/* On wide screens the interactive lake fills the hero, with the sky
+   fading into the page behind the headline. */
+@media (min-width: 901px) {
+  .hero > .wrap { position: relative; z-index: 1; }
+  .frame-wrap { margin-top: 0; padding-top: 560px; }
+  .bite { position: absolute; inset: 0 0 34px; height: auto; border-radius: 0; }
+  .lake { top: 22%; height: 78%; }
+  .lake img { object-position: center 32%; }
+  .bite::after {
+    height: 100%;
+    background:
+      linear-gradient(var(--canvas) 22%, transparent 55%),
+      radial-gradient(ellipse 48% 53% at 50% 24%, var(--canvas) 30%, transparent 75%);
+  }
+  .hero .sub, .hero .wrap .tiny { color: color-mix(in srgb, var(--ink) 83%, var(--canvas)); }
+  .bite::before { height: 390px; background: linear-gradient(transparent, #060b14a6 36%, #060b14f5); }
+  .day-place, .day-panel { max-width: 1160px; margin-inline: auto; z-index: 1; }
+  .day-place { top: auto; bottom: 244px; padding-inline: 36px; inset-inline: 0; }
+  .day-panel { padding-bottom: 44px; }
+}
+
 /* ---------- Coach window ---------- */
 
 .window { border: 1px solid var(--fog); border-radius: 24px; padding: 20px 20px 24px; overflow: hidden; }
