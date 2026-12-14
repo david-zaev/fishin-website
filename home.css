@@ -52,6 +52,7 @@ body { letter-spacing: 0; font-feature-settings: normal; }
 .bite { position: relative; height: 700px; border-radius: 32px; overflow: hidden; background: #0a0d14; color: #fff; text-align: left; isolation: isolate; }
 .lake, .lake img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lake { z-index: -1; }
+#dayLake { isolation: isolate; }
 .lake img { object-fit: cover; object-position: 50% 0; }
 .bite::before {
   content: ""; position: absolute; inset: auto 0 0; height: 66%; z-index: 0; pointer-events: none;
@@ -86,33 +87,57 @@ body { letter-spacing: 0; font-feature-settings: normal; }
     display: flex;
     flex-direction: column;
     min-height: calc(100dvh - 69px);
-    padding-top: clamp(32px, 10vh - 8px, 112px);
+    padding-top: clamp(32px, 20vh - 144px, 112px);
+    overflow: clip;
   }
   .hero > .wrap { position: relative; z-index: 1; }
   .frame-wrap { margin-top: auto; padding: 310px 24px 16px; }
   .frame-wrap > .tiny { position: relative; color: #ffffffbf; }
-  .bite { position: absolute; inset: 0; height: auto; border-radius: 0; }
-  .lake img { object-position: center 12%; }
-  .bite::after {
-    height: 100%;
-    background:
-      linear-gradient(var(--canvas), transparent 55%),
-      radial-gradient(ellipse 48% 53% at 50% 24%, var(--canvas) 30%, transparent 75%);
+  .bite { position: absolute; inset: 0; height: auto; border-radius: 0; background: var(--canvas); }
+  .lake { --framing: center 12%; }
+  :root[data-theme="dark"] { --night-overlay: 1; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --night-overlay: 1; }
+  }
+  .lake img { object-position: var(--framing); }
+  /* The sky pass uses the same camera and crop as the hourly lake renders. */
+  .lake::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(white, #ffffffed 29%, #ffffffb8 38%, transparent 49%);
+    mask: url("assets/day/hd/sky.webp") var(--framing) / cover no-repeat luminance;
+    opacity: calc(1 - var(--night-overlay, 0));
+  }
+  .bite::after { display: none; }
+  /* End the shade just below the copy, above the sun and moon. */
+  .hero > .wrap::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    inset-block: -112px -64px;
+    pointer-events: none;
+    opacity: var(--night-overlay, 0);
+    background: linear-gradient(var(--canvas) 30%, #0c0c0cbb calc(100% - 114px),
+      #0c0c0c91 calc(100% - 70px), #0c0c0c20 calc(100% - 20px), transparent);
   }
   .hero .sub, .hero .wrap .tiny { color: color-mix(in srgb, var(--ink) 83%, var(--canvas)); }
-  .bite::before { height: 390px; background: linear-gradient(transparent, #060b14a6 36%, #060b14f5); }
+  .bite::before { height: min(390px, 46%); background: linear-gradient(transparent, #060b14a6 36%, #060b14f5); }
   .day-place, .day-panel { max-width: 1160px; margin-inline: auto; z-index: 1; }
   .day-place { top: auto; bottom: 260px; padding-inline: 36px; inset-inline: 0; }
   .day-panel { padding-bottom: 60px; }
 }
 /* Keep the horizon below the buttons when the image is cropped sideways. */
 @media (min-width: 901px) and (max-aspect-ratio: 9/5) {
-  .lake { top: 17%; height: 83%; }
-  .lake img { object-position: center 32%; }
-  .bite::after {
-    background:
-      linear-gradient(var(--canvas) 17%, transparent 54%),
-      radial-gradient(ellipse 58% 57% at 50% 26%, var(--canvas) 32%, transparent 75%);
+  .lake {
+    --framing: center top;
+    top: clamp(0px, 59% - 28vw, 17%);
+    height: auto;
+    mask-image: linear-gradient(transparent, black 5%);
   }
 }
 @media (min-width: 901px) and (max-height: 920px) {

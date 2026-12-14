@@ -27,7 +27,9 @@
     });
     // The lake at every hour.
     const narrow = window.matchMedia('(max-width: 480px)');
-    const src = k => `assets/day/${String(k).padStart(2, '0')}${narrow.matches ? '-s' : ''}.webp`;
+    const desktop = window.matchMedia('(min-width: 901px)');
+
+    const src = k => `assets/day/${desktop.matches ? 'hd/' : ''}${String(k).padStart(2, '0')}${narrow.matches ? '-s' : ''}.webp`;
     const frames = { 6: lake.querySelector('img') };
     const load = k => {
       if (!frames[k]) {
@@ -40,7 +42,11 @@
       return im.decode().then(() => im);
     };
     // Turning the phone swaps tall pictures for wide ones; hour 6 is a <picture> and does it by itself.
-    narrow.addEventListener('change', () => Object.keys(frames).forEach(k => { if (+k !== 6) frames[k].src = src(k); }));
+    const resizeFrames = () => Object.keys(frames).forEach(k => {
+      if (+k !== 6 && frames[k].getAttribute('src') !== src(k)) frames[k].src = src(k);
+    });
+    narrow.addEventListener('change', resizeFrames);
+    desktop.addEventListener('change', resizeFrames);
     let want = 6, up = 6, z = 1;
     const light = h => {
       const k = want = h;
@@ -84,11 +90,11 @@
     set(6);
     // Once the page is loaded, fetch the other hours, evening to dawn first, then play them once.
     const rest = async () => {
-      if (navigator.connection && navigator.connection.saveData) return;
+      if (calm || touched || navigator.connection?.saveData || !('IntersectionObserver' in window)) return;
       const order = [20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 5, 4, 21, 22, 23, 0, 1, 2, 3];
       try { await Promise.all(order.slice(0, 14).map(load)); } catch { return; }
-      order.slice(14).forEach(k => load(k).catch(() => {}));
-      if (calm || touched || !('IntersectionObserver' in window)) return;
+      if (!desktop.matches) order.slice(14).forEach(k => load(k).catch(() => {}));
+      if (touched) return;
       const io = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();

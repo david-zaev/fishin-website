@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=Inter:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=17">
-  <link rel="stylesheet" href="home.css?v=3">
+  <link rel="stylesheet" href="home.css?v=4">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MobileApplication","name":"FishIn","alternateName":"FishIn: Fishing Log & Spots","operatingSystem":"Android","applicationCategory":"SportsApplication","description":"Fishing spots on an offline map, hour-by-hour bite forecasts, a catch log, a tackle box and Fish Coach, an AI fishing guide powered by Google Gemini.","url":"https://fishinapp.site/","installUrl":"https://play.google.com/store/apps/details?id=com.daev.fishin","sameAs":["https://play.google.com/store/apps/details?id=com.daev.fishin"],"image":"https://fishinapp.site/assets/fishin-icon-rounded-1024.png","screenshot":["https://fishinapp.site/assets/screen-map.webp","https://fishinapp.site/assets/screen-coach.webp","https://fishinapp.site/assets/screen-log.webp","https://fishinapp.site/assets/screen-community.webp"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free: map, spots, 2-day forecast, catch log, tackle box and friends. FishIn Pro is an optional in-app subscription."}}
   </script>
@@ -30,7 +30,7 @@
     {"@type":"Question","name":"Is FishIn free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Maps, spots, the 2-day forecast, your catch log, tackle box and friends are free. FishIn Pro adds the AI features, a 10-day forecast, photo backup and offline countries."}},
     {"@type":"Question","name":"Does FishIn work without signal?","acceptedAnswer":{"@type":"Answer","text":"Spots you've already seen stay on your phone, so the map keeps working at the water. With Pro you can save every fishing spot of a whole country before a trip."}},
     {"@type":"Question","name":"How is the bite forecast worked out?","acceptedAnswer":{"@type":"Answer","text":"It combines weather and air pressure with the moon's position, moonrise and moonset, sunrise and sunset, and tides or river flow where they apply. Each hour gets a Fish Score."}},
-    {"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Start as a guest and sign in with Google or an emailed code later; everything you saved comes with you."}},
+    {"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Yes. You need an account to use FishIn. Sign in with Google or a code sent to your email."}},
     {"@type":"Question","name":"Are my secret spots safe?","acceptedAnswer":{"@type":"Answer","text":"You choose who sees each spot: everyone, only your FishIn friends, or just you. Notes are always private, and shared catches never show exact coordinates."}},
     {"@type":"Question","name":"What AI does FishIn use?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini, through FishIn's own server. Your data is not used to train AI models. AI features are part of FishIn Pro."}},
     {"@type":"Question","name":"Is there an iPhone version?","acceptedAnswer":{"@type":"Answer","text":"FishIn is on Android today, through Google Play. Email contact@fishinapp.site to hear when it comes to iOS."}},
@@ -116,14 +116,20 @@
         <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.daev.fishin" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg> Get it on Google Play</a>
         <a class="btn btn-soft" href="#features">See the app <svg class="arrow"><use href="#i-arrow"/></svg></a>
       </div>
-      <p class="tiny">Free on Android. No account needed.</p>
+      <p class="tiny">Free on Android.</p>
     </div>
 
     <!-- Drag through a day at one spot -->
     <div class="frame-wrap">
       <div class="bite" id="day">
-        <div class="lake" id="dayLake" aria-hidden="true">
-          <picture><source media="(max-width: 480px)" srcset="assets/day/06-s.webp"><img src="assets/day/06.webp" alt="" width="1680" height="1120" fetchpriority="high"></picture>
+        <div class="lake" aria-hidden="true">
+          <div id="dayLake">
+            <picture>
+              <source media="(max-width: 480px)" srcset="assets/day/06-s.webp">
+              <source media="(min-width: 901px)" srcset="assets/day/hd/06.webp">
+              <img src="assets/day/06.webp" alt="" width="1680" height="1120" fetchpriority="high">
+            </picture>
+          </div>
         </div>
         <div class="day-place"><b>Old pier</b><output id="dayTime" for="dayRange">06:00</output></div>
         <div class="day-panel">
@@ -290,7 +296,7 @@
       <ol class="setup">
         <li>
           <h3>Install FishIn</h3>
-          <p>Start as a guest. If you sign in later, everything you saved comes with you.</p>
+          <p>Open the app and sign in with Google or a code sent to your email.</p>
           <div class="install">
             <span class="qr-tile" aria-hidden="true"><svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path stroke="#000" d="M0 0.5h7m3 0h1m2 0h1m4 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m3 0h1m1 0h5m3 0h3m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m5 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h5m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h10m2 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h1m2 0h2m5 0h2m1 0h1m-25 1h1m1 0h5m3 0h1m1 0h3m2 0h1m4 0h3m1 0h5m-30 1h3m3 0h1m2 0h3m3 0h1m1 0h3m2 0h2m1 0h2m1 0h4m-32 1h4m1 0h1m3 0h1m4 0h1m1 0h1m3 0h2m5 0h1m1 0h2m-32 1h1m1 0h1m1 0h2m1 0h2m3 0h1m5 0h5m1 0h2m2 0h3m-30 1h4m1 0h2m2 0h3m2 0h1m1 0h3m2 0h4m1 0h3m-30 1h4m3 0h1m8 0h5m2 0h1m2 0h1m3 0h3m-32 1h2m1 0h1m1 0h4m5 0h1m6 0h1m2 0h3m1 0h1m1 0h1m-32 1h1m2 0h3m1 0h3m1 0h1m2 0h2m4 0h4m1 0h2m3 0h1m-30 1h2m1 0h3m2 0h1m1 0h3m2 0h3m3 0h2m1 0h1m1 0h2m3 0h1m-33 1h3m4 0h2m2 0h1m1 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h4m-33 1h1m3 0h1m1 0h2m1 0h3m1 0h1m1 0h3m2 0h1m5 0h3m1 0h2m-32 1h3m2 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h4m-30 1h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m4 0h1m2 0h1m2 0h2m-30 1h2m1 0h2m2 0h1m1 0h1m1 0h2m3 0h5m2 0h2m1 0h1m2 0h1m2 0h1m-33 1h1m2 0h1m1 0h4m2 0h1m3 0h3m4 0h1m6 0h1m1 0h1m-32 1h1m3 0h1m6 0h3m5 0h6m4 0h3m-32 1h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h5m2 0h2m-25 1h1m1 0h1m1 0h1m3 0h1m2 0h2m3 0h1m3 0h1m1 0h3m-33 1h7m6 0h3m1 0h1m4 0h3m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m4 0h4m1 0h1m1 0h5m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h2m2 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h4m1 0h1m1 0h2m2 0h2m2 0h1m-31 1h1m5 0h1m3 0h1m1 0h1m2 0h1m4 0h4m1 0h2m1 0h3m-31 1h7m1 0h3m3 0h1m1 0h2m1 0h1m2 0h3m2 0h1m3 0h1"/></svg></span>
             <div>
@@ -361,7 +367,7 @@
         </details>
         <details>
           <summary>Do I need an account?<span class="plus"></span></summary>
-          <p>No. Start as a guest. Sign in with Google or an emailed code later and everything you saved comes with you, on every phone you sign in to. Pro needs an account so you can get it back on a new phone.</p>
+          <p>Yes. You need an account to use FishIn. Sign in with Google or a code sent to your email.</p>
         </details>
         <details>
           <summary>Are my secret spots safe?<span class="plus"></span></summary>
@@ -413,7 +419,7 @@
     <div class="footer-cta">
       <div>
         <b>Next trip starts on the map.</b>
-        <span>Free on Android. No account needed.</span>
+        <span>Free on Android.</span>
       </div>
       <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.daev.fishin" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg> Get it on Google Play</a>
     </div>
@@ -455,6 +461,6 @@
 </footer>
 
 <script src="script.js?v=16"></script>
-<script src="home.js?v=1"></script>
+<script src="home.js?v=2"></script>
 </body>
 </html>
